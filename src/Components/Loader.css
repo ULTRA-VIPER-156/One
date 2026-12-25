@@ -1,0 +1,30 @@
+.sprites-loader {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.sprites-loader-panel {
+  position: absolute;
+  inset: 0;
+}
+
+.sprites-loader-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  z-index: 1;
+}
+
+.sprites-loader-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  font-variant-numeric: tabular-nums;
+}

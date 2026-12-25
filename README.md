@@ -1,16 +1,16 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+https://github.com/user-attachments/assets/94d42a29-7f5d-48ea-82b1-2e669dd033f4
+<h2>
+  One 
+</h2>
+<p>
+  I just dont wanna do december so here we are learning state machines and react components (jsx>tsx)
+  <h3>
+    Side Loader
+  </h3>
+  
 
-Currently, two official plugins are available:
+ Uploading 1001175439 (1).mp4…
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+</p>

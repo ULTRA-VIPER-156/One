@@ -161,10 +161,13 @@ export default function App() {
       <div className="settings-container">
 
         {activeView === "font" && (
+          <div>
+             <h3 style={{ color: "white" }}>
+              Font Settings
+            </h3>
           <table>
             <tbody>
               <tr>
-                <th colSpan={2}>Font settings</th>
               </tr>
 
               <tr>
@@ -196,15 +199,16 @@ export default function App() {
               </tr>
             </tbody>
           </table>
+          </div>
         )}
 
         {activeView === "color" && (
           <div>
             <br />
 
-            <h2 style={{ color: "white" }}>
+            <h3 style={{ color: "white" }}>
               Color Settings
-            </h2>
+            </h3>
 
             <table style={{ width: "100%" }}>
               <tbody>
@@ -291,7 +295,10 @@ export default function App() {
         {activeView === "animation" && (
          <div>
           <br />
-  <p>Animation Stuff</p>
+
+   <h3 style={{ color: "white" }}>
+Animation Settings
+            </h3>
 
 
 

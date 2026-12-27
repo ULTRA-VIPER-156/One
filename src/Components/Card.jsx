@@ -1,124 +1,206 @@
-import React from 'react';
-import styled from 'styled-components';
-import WakeSlider from './WakeSlider';
+import React, { useState, useId } from "react";
+import styled from "styled-components";
+import WakeSlider from "./WakeSlider";
 import { HexColorPicker } from "react-colorful";
 
-const Card=({BackgroundColor ,FontColor})=>{
+const Card = ({
+  BackgroundColor = "#477dff",
+  FontColor = "#ffffff",
+}) => {
+  const [selected, setSelected] = useState("Background");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownId = useId();
 
-    //now i wanna have a function to decompose hex to its individual colors and opacity 
-  //first make an aray 
-const C1 = [];
-const C2=[];
+  //now i wanna have a function to decompose hex to its individual colors and opacity
+  //first make an aray
+  const C1 = [];
+  const C2 = [];
 
-//for debugging i will have 2 arrays for the diffrent colors 
+  //for debugging i will have 2 arrays for the diffrent colors
 
-hexToRGBA(BackgroundColor,C1)
-hexToRGBA(FontColor,C2)
+  hexToRGBA(BackgroundColor, C1);
+  hexToRGBA(FontColor, C2);
 
-function hexToRGBA(hex, colors) {
-  hex = hex.replace("#", "");
+  function hexToRGBA(hex, colors) {
+    hex = hex.replace("#", "");
 
-  colors[0] = parseInt(hex.slice(0, 2), 16);
-  colors[1] = parseInt(hex.slice(2, 4), 16);
-  colors[2] = parseInt(hex.slice(4, 6), 16);
-  colors[3] = hex.length === 8
-    ? parseInt(hex.slice(6, 8), 16) / 255
-    : 1;
+    colors[0] = parseInt(hex.slice(0, 2), 16);
+    colors[1] = parseInt(hex.slice(2, 4), 16);
+    colors[2] = parseInt(hex.slice(4, 6), 16);
+    colors[3] =
+      hex.length === 8
+        ? parseInt(hex.slice(6, 8), 16) / 255
+        : 1;
 
-  return colors;
-}
+    return colors;
+  }
+
+  const activeColors = selected === "Background" ? C1 : C2;
 
   return (
-
     <StyledWrapper>
       <div className="glass-card">
         <div className="card-header">
           <div className="header-dropdown-container">
-            <input type="checkbox" id="dropdown-toggle" className="hidden-toggle" />
-            <label htmlFor="dropdown-toggle" className="header-dropdown">
+            <input
+              type="checkbox"
+              id={dropdownId}
+              className="hidden-toggle"
+              checked={dropdownOpen}
+              onChange={(e) => setDropdownOpen(e.target.checked)}
+            />
+
+            <label
+              htmlFor={dropdownId}
+              className="header-dropdown"
+            >
               <div className="icon-circle" />
-              <span className="title">Background</span>
-              <svg className="arrow-down" width={10} height={6} viewBox="0 0 10 6">
-                <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+
+              <span className="title">{selected}</span>
+
+              <svg
+                className="arrow-down"
+                width={10}
+                height={6}
+                viewBox="0 0 10 6"
+              >
+                <path
+                  d="M1 1L5 5L9 1"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
               </svg>
             </label>
+
             <div className="dropdown-menu">
-              <div className="dropdown-item active">Glass</div>
-              <div className="dropdown-item">Font</div>
+              <div
+                className={`dropdown-item ${
+                  selected === "Background" ? "active" : ""
+                }`}
+                onClick={() => {
+                  setSelected("Background");
+                  setDropdownOpen(false);
+                }}
+              >
+                Background
+              </div>
+
+              <div
+                className={`dropdown-item ${
+                  selected === "Font" ? "active" : ""
+                }`}
+                onClick={() => {
+                  setSelected("Font");
+                  setDropdownOpen(false);
+                }}
+              >
+                Font
+              </div>
             </div>
           </div>
+
           <div className="beta-tag" />
           <button className="close-btn" />
         </div>
+
         <hr className="divider" />
+
         <div className="control-group">
           <label className="group-label">Picker</label>
+
           <div className="light-controls">
             <div className="light-inputs">
-          {/* hex color picker here  */}
+              {/* hex color picker here  */}
+              <HexColorPicker
+              style={{
+                    width: "190px",
+                    height: "110px",
+                }}
+              >
+                
+              </HexColorPicker>
             </div>
           </div>
         </div>
+
         <hr className="divider" />
-       <div className="sliders-container">
-  <div className="slider-row">
-    <label>Red</label>
-    <WakeSlider
-      defaultValue={C1[0]}
-      min={0}
-      max={255}
-      step={1}
-      bars={32}
-      height={26}
-      showValue
-    />
-  </div>
 
-  <div className="slider-row">
-    <label>Green</label>
-    <WakeSlider
-      defaultValue={C1[1]}
-      min={0}
-      max={255}
-      step={1}
-      bars={32}
-      height={26}
-      showValue
-    />
-  </div>
+        <div className="sliders-container">
+          <div className="slider-row">
+            <label>Red</label>
 
-  <div className="slider-row">
-    <label>Blue</label>
+            <WakeSlider
+              key={`${selected}-red`}
+              defaultValue={activeColors[0]}
+              min={0}
+              max={255}
+              step={1}
+              bars={32}
+              height={26}
+              showValue
+              reach={6}
+              skew={0.6}
+              glide={0.3}
+              smoothing={100}
+              disabled={false}
+            />
+          </div>
 
-    <WakeSlider
-      defaultValue={C1[2]}
-      min={0}
-      max={255}
-      step={1}
-      bars={32}
-      height={26}
-      showValue
-    />
-  </div>
+          <div className="slider-row">
+            <label>Green</label>
 
-  <div className="slider-row">
-    <label>Opacity</label>
-    <WakeSlider
-    //Round up this thing 
-      defaultValue={Math.round(C1[3] * 100)}
-      min={0}
-      max={100}
-      step={1}
-      bars={32}
-      height={26}
-      showValue
-    />
-  </div>
-</div>
+            <WakeSlider
+              key={`${selected}-green`}
+              defaultValue={activeColors[1]}
+              min={0}
+              max={255}
+              step={1}
+              bars={32}
+              height={26}
+              showValue
+              disabled={false}
+            />
+          </div>
+
+          <div className="slider-row">
+            <label>Blue</label>
+
+            <WakeSlider
+              key={`${selected}-blue`}
+              defaultValue={activeColors[2]}
+              min={0}
+              max={255}
+              step={1}
+              bars={32}
+              height={26}
+              showValue
+              disabled={false}
+            />
+          </div>
+
+          <div className="slider-row">
+            <label>Opacity</label>
+{/*Opacity buttons  */}
+            <WakeSlider
+              key={`${selected}-opacity`}
+              defaultValue={Math.round(activeColors[3] * 100)}
+              min={0}
+              max={100}
+              step={1}
+              bars={32}
+              height={26}
+              showValue
+              disabled={false}
+            />
+          </div>
+        </div>
       </div>
     </StyledWrapper>
   );
-}
+};
 
 const StyledWrapper = styled.div`
   /* Note: dropdown is functional, to see click the dropdown.. */
@@ -130,7 +212,8 @@ const StyledWrapper = styled.div`
     border-radius: 14px;
     padding: 14px 16px;
     color: #ffffff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
     box-shadow:
       0 20px 40px rgba(0, 0, 0, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -299,11 +382,17 @@ const StyledWrapper = styled.div`
     border-radius: 8px;
     position: relative;
     overflow: hidden;
-    background: radial-gradient(circle at top left, #a1a1a1, #1a1a1a 70%);
+    background: radial-gradient(
+      circle at top left,
+      #a1a1a1,
+      #1a1a1a 70%
+    );
   }
+
   .pin-icon {
     position: relative;
   }
+
   .torch-svg {
     height: 20px;
     position: absolute;
@@ -311,6 +400,7 @@ const StyledWrapper = styled.div`
     left: 30px;
     transform: rotate(-140deg);
   }
+
   .input-box {
     background: rgba(255, 255, 255, 0.06);
     padding: 5px 8px;
@@ -336,6 +426,7 @@ const StyledWrapper = styled.div`
     align-items: center;
     gap: 12px;
   }
+
   .slider-content {
     display: flex;
     align-items: center;
@@ -345,11 +436,13 @@ const StyledWrapper = styled.div`
     padding-inline: 10px;
     border-radius: 5px;
   }
+
   .slider-divider {
     height: 50%;
     width: 2px;
     background-color: #cccccc77;
   }
+
   .slider-value {
     font-weight: 600;
     color: #8e8e93;
@@ -404,7 +497,7 @@ const StyledWrapper = styled.div`
 
   /* Firefox Fill */
   .custom-slider::-moz-range-progress {
-    background-color: #0a84ff;
+    background: #0a84ff;
   }
 
   .custom-slider::-moz-range-thumb {
@@ -413,6 +506,7 @@ const StyledWrapper = styled.div`
     border-radius: 50%;
     background: #ffffff;
     border: none;
-  }`;
+  }
+`;
 
 export default Card;

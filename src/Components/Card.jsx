@@ -6,6 +6,8 @@ import { HexColorPicker } from "react-colorful";
 const Card = ({
   BackgroundColor = "#477dff",
   FontColor = "#ffffff",
+  onBackgroundColorChange,
+  onFontColorChange,
 }) => {
   const [selected, setSelected] = useState("Background");
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -13,20 +15,19 @@ const Card = ({
 
   //now i wanna have a function to decompose hex to its individual colors and opacity
   //first make an aray
-  const C1 = [];
-  const C2 = [];
+  const C1 = hexToRGBA(BackgroundColor, []);
+  const C2 = hexToRGBA(FontColor, []);
 
   //for debugging i will have 2 arrays for the diffrent colors
 
-  hexToRGBA(BackgroundColor, C1);
-  hexToRGBA(FontColor, C2);
-
+  //This function takes in A hex then decomposes it into its individual rgb 
   function hexToRGBA(hex, colors) {
     hex = hex.replace("#", "");
 
     colors[0] = parseInt(hex.slice(0, 2), 16);
     colors[1] = parseInt(hex.slice(2, 4), 16);
     colors[2] = parseInt(hex.slice(4, 6), 16);
+
     colors[3] =
       hex.length === 8
         ? parseInt(hex.slice(6, 8), 16) / 255
@@ -35,7 +36,52 @@ const Card = ({
     return colors;
   }
 
+  //Function to take values then turn them to hex 
+  function RGBAToHex(colors) {
+    const r = Math.round(colors[0])
+      .toString(16)
+      .padStart(2, "0");
+
+    const g = Math.round(colors[1])
+      .toString(16)
+      .padStart(2, "0");
+
+    const b = Math.round(colors[2])
+      .toString(16)
+      .padStart(2, "0");
+
+    const a = Math.round(colors[3] * 255)
+      .toString(16)
+      .padStart(2, "0");
+
+    return `#${r}${g}${b}${a}`;
+  }
+
   const activeColors = selected === "Background" ? C1 : C2;
+
+  const onColorChange =
+    selected === "Background"
+      ? onBackgroundColorChange
+      : onFontColorChange;
+
+  const hexC = RGBAToHex(activeColors).slice(0, 7);
+
+  function updateColor(index, value) {
+    const updated = [...activeColors];
+
+    updated[index] = Number(value);
+
+    onColorChange?.(RGBAToHex(updated));
+  }
+
+  //need this to change dynamically 
+  function updatePicker(value) {
+    const updated = hexToRGBA(value, []);
+
+    updated[3] = activeColors[3];
+
+    onColorChange?.(RGBAToHex(updated));
+  }
 
   return (
     <StyledWrapper>
@@ -54,7 +100,10 @@ const Card = ({
               htmlFor={dropdownId}
               className="header-dropdown"
             >
-              <div className="icon-circle" />
+              <div
+                className="icon-circle"
+                style={{ borderColor: hexC }}
+              />
 
               <span className="title">{selected}</span>
 
@@ -115,13 +164,13 @@ const Card = ({
             <div className="light-inputs">
               {/* hex color picker here  */}
               <HexColorPicker
-              style={{
-                    width: "190px",
-                    height: "110px",
+                style={{
+                  width: "190px",
+                  height: "110px",
                 }}
-              >
-                
-              </HexColorPicker>
+                color={hexC}
+                onChange={updatePicker}
+              />
             </div>
           </div>
         </div>
@@ -134,7 +183,8 @@ const Card = ({
 
             <WakeSlider
               key={`${selected}-red`}
-              defaultValue={activeColors[0]}
+              value={activeColors[0]}
+              onChange={(value) => updateColor(0, value)}
               min={0}
               max={255}
               step={1}
@@ -154,7 +204,8 @@ const Card = ({
 
             <WakeSlider
               key={`${selected}-green`}
-              defaultValue={activeColors[1]}
+              value={activeColors[1]}
+              onChange={(value) => updateColor(1, value)}
               min={0}
               max={255}
               step={1}
@@ -170,7 +221,8 @@ const Card = ({
 
             <WakeSlider
               key={`${selected}-blue`}
-              defaultValue={activeColors[2]}
+              value={activeColors[2]}
+              onChange={(value) => updateColor(2, value)}
               min={0}
               max={255}
               step={1}
@@ -183,10 +235,12 @@ const Card = ({
 
           <div className="slider-row">
             <label>Opacity</label>
-{/*Opacity buttons  */}
+
+            {/*Opacity buttons  */}
             <WakeSlider
               key={`${selected}-opacity`}
-              defaultValue={Math.round(activeColors[3] * 100)}
+              value={Math.round(activeColors[3] * 100)}
+              onChange={(value) => updateColor(3, value / 100)}
               min={0}
               max={100}
               step={1}

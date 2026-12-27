@@ -65,7 +65,6 @@ export default function App() {
       <br />
       
 
-     {false && (
   <div style={{ display: "flex", justifyContent: "center" }}>
   <div
     style={{
@@ -96,8 +95,7 @@ export default function App() {
       exitDuration={endDelay}
     />
 
-    {/*
-    }
+    
   <MetaBalls
     color={color}
     cursorBallColor={fontColor}
@@ -120,13 +118,11 @@ export default function App() {
     clickBurst
     intro
 />
-    */}
 </div>
     
   
 
 </div>
-     )}
 
 
       <div
@@ -214,102 +210,24 @@ export default function App() {
 
         {activeView === "color" && (
           <div>
-            <br />
 
             <h3 style={{ color: "white" }}>
               Color Settings
             </h3>
-
 
            <div style={{
               display: "flex",
               justifyContent: "center"
             }}>
               <Card 
-              BackgroundColor={color}
+               BackgroundColor={color}
                FontColor={fontColor}
+               //This will dyanmically change as the color changes in the back 
+               onBackgroundColorChange={setColor}
+               onFontColorChange={setFontColor}
               />
             </div>
 
-            <table style={{ width: "100%" }}>
-              <tbody>
-                <tr>
-                  <td>
-                    <div
-                      style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "12px"
-                      }}
-                    >
-                      <label style={colorOptionStyle}>
-                        <span>
-                          <input
-                            type="radio"
-                            name="colorTarget"
-                            value="background"
-                            style={{ ...radioStyle, accentColor: color }}
-                            checked={colorTarget === "background"}
-                            onChange={e =>
-                              setColorTarget(e.target.value)
-                            }
-                          />
-                          Background color
-                        </span>
-
-                        <span
-                          style={{
-                            backgroundColor: color,
-                            width: "100%",
-                            height: "2px"
-                          }}
-                        />
-                      </label>
-
-                      <label style={colorOptionStyle}>
-                        <span>
-                          <input
-                            type="radio"
-                            name="colorTarget"
-                            value="font"
-                            style={{ ...radioStyle, accentColor: fontColor }}
-                            checked={colorTarget === "font"}
-                            onChange={e =>
-                              setColorTarget(e.target.value)
-                            }
-                          />
-                          Font color
-                        </span>
-
-                        <span
-                          style={{
-                            backgroundColor: fontColor,
-                            width: "100%",
-                            height: "2px"
-                          }}
-                        />
-                      </label>
-                    </div>
-                  </td>
-
-                  <td>
-                    <HexColorPicker
-                      key={colorTarget}
-                      color={
-                        colorTarget === "background"
-                          ? color
-                          : fontColor
-                      }
-                      onChange={
-                        colorTarget === "background"
-                          ? setColor
-                          : setFontColor
-                      }
-                    />
-                  </td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         )}
 

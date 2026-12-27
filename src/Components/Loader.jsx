@@ -43,8 +43,9 @@ export default function Loader({
         : cubicBezier(x1, y1, x2, y2);
 
     const render = () => {
+      //this is the counter function start at 0 then add up to 100 
       const value = Math.max(0, Math.min(100, counter.value));
-
+     //updates 
       if (textRef.current) {
         textRef.current.textContent = `${Math.round(value)}%`;
       }
@@ -58,22 +59,29 @@ export default function Loader({
       delay: startDelay,
       onComplete: () => {
         timeout = setTimeout(() => {
-          exitAnimation = animate(containerRef.current, {
-            translateX: "100%",
-            duration: exitDuration,
-            ease: getEase(exitDuration),
-            onComplete: () => setVisible(false),
+          exitAnimation = animate(containerRef.current, 
+            {
+              //this determines where the animation slides in or out after the laoder animation is done 
+            translateX: "100%",//100 swipes left to right ,-100 right to left 
+
+            duration: exitDuration,//time to translate 
+            ease: getEase(exitDuration),//these is the ease of animation 
+            onComplete: () => setVisible(false),//then make the whole thing dissapear 
           });
-        }, holdDelay);
+
+        }, holdDelay);//how long to hold the loader at 100% complete 
       },
     });
 
+    //Milesones are basically stoping points in the loader 
     milestones.forEach((value) => {
+
       timeline.add(counter, {
         value,
         duration: stepDuration,
         ease: getEase(stepDuration),
         onUpdate: render,
+        //to be honest i kinda half understand this (got this from anime.js ) get the counter once it reaches a milestones have a like pause  point animation  then continue 
       });
     });
 

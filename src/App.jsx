@@ -5,7 +5,7 @@ import AgentRelay from "./Components/AgentRelay";
 import { HexColorPicker } from "react-colorful";
 import WakeSlider from './Components/WakeSlider';
 import MetaBalls from './Components/MetaBalls';
-
+import Card from "./Components/Card";
 
 import "./App.css";
 
@@ -14,7 +14,7 @@ export default function App() {
   const [key, setKey] = useState(0);
   const [fontWeight, setFontWeight] = useState(600);
   const [fontColor, setFontColor] = useState("#ffffff");
-  const [color, setColor] = useState("#0047f9");
+  const [color, setColor] = useState("#a888204f");
   const [activeView, setActiveView] = useState("font");
   const [colorTarget, setColorTarget] = useState("background");
   //ets for duration 
@@ -25,6 +25,11 @@ export default function App() {
   const [holdDelay, setHoldDelay] = useState(1200);
   //function to handle end of animamtion delay
   const [endDelay, setEndDelay] = useState(1000);
+  //Light mode and dark mode stuff 
+
+
+
+
 
   function handleContainerChange(id) {
     setActiveView(id);
@@ -60,7 +65,7 @@ export default function App() {
       <br />
       
 
-     {/*I want like a demo for the animation */}
+     {false && (
   <div style={{ display: "flex", justifyContent: "center" }}>
   <div
     style={{
@@ -90,6 +95,9 @@ export default function App() {
       holdDelay={holdDelay}
       exitDuration={endDelay}
     />
+
+    {/*
+    }
   <MetaBalls
     color={color}
     cursorBallColor={fontColor}
@@ -112,11 +120,13 @@ export default function App() {
     clickBurst
     intro
 />
+    */}
 </div>
     
   
 
 </div>
+     )}
 
 
       <div
@@ -209,6 +219,17 @@ export default function App() {
             <h3 style={{ color: "white" }}>
               Color Settings
             </h3>
+
+
+           <div style={{
+              display: "flex",
+              justifyContent: "center"
+            }}>
+              <Card 
+              BackgroundColor={color}
+               FontColor={fontColor}
+              />
+            </div>
 
             <table style={{ width: "100%" }}>
               <tbody>

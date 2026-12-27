@@ -409,7 +409,14 @@ Animation Settings
     else{
       content=(
         <div className="desktop-view">
-          <p>Desktop view is not supported yet. Please use a mobile device.</p>
+          <div class="bento-container">
+              <div class="bento-box-box-3b898aa4-4540-4773-8857-30464ac0e23b">
+                <p>
+                  
+                </p>
+              </div>
+              <div class="bento-box-box-34ef3923-e717-4170-84c9-5949302bb411">Box 2</div>
+          </div>
         </div>
       );
     }

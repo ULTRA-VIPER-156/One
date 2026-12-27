@@ -176,7 +176,7 @@ export default function AgentRelay({
             key={a.id}
             d={wire(i)}
             stroke="currentColor"
-            opacity=".14"
+            opacity=".34"
             strokeWidth="1.4"
             vectorEffect="non-scaling-stroke"
           />

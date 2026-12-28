@@ -6,6 +6,8 @@ import { HexColorPicker } from "react-colorful";
 import WakeSlider from './Components/WakeSlider';
 import MetaBalls from './Components/MetaBalls';
 import Card from "./Components/Card";
+import GlassSurface, { GlassGroup, GlassLens } from './Components/GlassSurface';
+
 
 import "./App.css";
 
@@ -14,7 +16,7 @@ export default function App() {
   const [key, setKey] = useState(0);
   const [fontWeight, setFontWeight] = useState(600);
   const [fontColor, setFontColor] = useState("#ffffff");
-  const [color, setColor] = useState("#a888204f");
+  const [color, setColor] = useState("#008deb4f");
   const [activeView, setActiveView] = useState("font");
   const [colorTarget, setColorTarget] = useState("background");
   //ets for duration 
@@ -66,6 +68,8 @@ export default function App() {
       
 
   <div style={{ display: "flex", justifyContent: "center" }}>
+    
+
   <div
     style={{
       position: "relative",
@@ -118,6 +122,7 @@ export default function App() {
     clickBurst
     intro
 />
+
 </div>
     
   

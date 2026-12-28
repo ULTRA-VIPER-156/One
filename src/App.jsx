@@ -105,13 +105,13 @@ export default function App() {
     cursorBallColor={fontColor}
     variant="solid"
     motion="lava"
-    ballCount={10}
-    animationSize={11}
+    ballCount={5}
+    animationSize={8}
     gooeyness={0.2}
     stretch={0.05}
-    wobble={0.15}
+    wobble={0.25}
     enableTransparency
-    speed={0.6}
+    speed={0.8}
     clumpFactor={0.65}
     cursorBallSize={3}
     hoverSmoothness={0.03}
@@ -122,6 +122,53 @@ export default function App() {
     clickBurst
     intro
 />
+<div
+  style={{
+    position: "absolute",
+    bottom: "10px",
+    right: "10px",
+    zIndex: 1
+  }}
+>
+  <GlassSurface
+    width={60}
+    height={45}
+    borderRadius={25}
+    tint="auto"
+    tintOpacity={0.7}
+    frost={2}
+    refraction={7}
+    depth={20}
+    zoom={1}
+    dispersion={0.2}
+    shine={2}
+    lightAngle={0}
+    shadow={0.5}
+    saturation={1}
+    brightness={1}
+    elasticity={1}
+    followPointer={false}
+    onClick={() => setKey(prev => prev + 1)}
+  >
+    <span>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width={25}
+  height={28}
+  fill="none"
+>
+  <path
+    d="M3 12L3 18.9671C3 21.2763 5.53435 22.736 7.59662 21.6145L10.7996 19.8727M3 8L3 5.0329C3 2.72368 5.53435 1.26402 7.59661 2.38548L20.4086 9.35258C22.5305 10.5065 22.5305 13.4935 20.4086 14.6474L14.0026 18.131"
+    stroke="currentColor"
+    strokeWidth={1.5}
+    strokeLinecap="round"
+  />
+</svg>
+      
+    </span>
+  </GlassSurface>
+</div>
 
 </div>
     
@@ -402,12 +449,7 @@ Animation Settings
         )}
 
       </div>
- <div>
-  <button onClick={() => setKey(prev => prev + 1)} style={{ marginTop: "20px", padding: "10px 20px", fontSize: "16px", cursor: "pointer" ,width: "100%", maxWidth: "200px", borderRadius: "5px",color: fontColor, backgroundColor: color, border: "none"}}>
-        Replay
-      </button>
-
-</div>
+ 
         </div>
       );
     }

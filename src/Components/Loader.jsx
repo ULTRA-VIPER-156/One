@@ -114,7 +114,7 @@ export default function Loader({
         width: "100%",
         height: "100%",
         overflow: "hidden",
-        zIndex: preview ? 1 : 9999,
+        zIndex: preview ? 3 : 9999,
       }}
     >
       <div

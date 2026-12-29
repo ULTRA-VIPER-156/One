@@ -66,9 +66,46 @@ export default function App() {
     style={{
       marginLeft:"20px",
       marginTop:"20px",
+      display:"flex",
+      gap:2
     }}
     >
        <GlassSurface
+    width={60}
+    height={45}
+    borderRadius={25}
+    tint="auto"
+    tintOpacity={1}
+    frost={7}
+    refraction={2}
+    depth={10}
+    zoom={1}
+    dispersion={0.2}
+    shine={1}
+    disabled={true}
+    lightAngle={0}
+    saturation={1}
+    brightness={1}
+    elasticity={1}
+    followPointer={false}
+  >
+    <svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1024 1024"
+  width="1.7em"
+  height="11.0em"
+  fill="currentColor"
+  style={{ verticalAlign: "middle", overflow: "hidden" }}
+  className="icon"
+>
+  <path
+    d="M307.2 675.84a61.44 61.44 0 0 1 0 122.88h-40.96a61.44 61.44 0 1 1 0-122.88H307.2z m450.56 0a61.44 61.44 0 1 1 0 122.88H532.48a61.44 61.44 0 0 1 0-122.88h225.28zM307.2 450.56a61.44 61.44 0 0 1 0 122.88h-40.96a61.44 61.44 0 1 1 0-122.88H307.2z m450.56 0a61.44 61.44 0 1 1 0 122.88H532.48a61.44 61.44 0 0 1 0-122.88h225.28zM307.2 225.28a61.44 61.44 0 0 1 0 122.88h-40.96a61.44 61.44 0 1 1 0-122.88H307.2z m450.56 0a61.44 61.44 0 0 1 0 122.88H532.48a61.44 61.44 0 0 1 0-122.88h225.28z"
+  />
+</svg>
+   
+    
+  </GlassSurface>
+  <GlassSurface
     width={140}
     height={45}
     borderRadius={25}
@@ -157,6 +194,7 @@ export default function App() {
     right: "10px",
     zIndex: 1,
     display:"flex",
+    gap:6
   }}
 >
    <GlassSurface
@@ -218,8 +256,8 @@ export default function App() {
     </span>
   </GlassSurface>
   <GlassSurface
-    width={60}
-    height={45}
+     width={50}
+    height={35}
     borderRadius={25}
     tint="auto"
     tintOpacity={0.7}
@@ -241,8 +279,8 @@ export default function App() {
 <svg
   xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 24 24"
-  width={25}
-  height={28}
+  width={18}
+  height={20}
   fill="none"
 >
   <path

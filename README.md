@@ -1,3 +1,7 @@
+<H1>
+  Published Demo only on mobile or reduced format
+</H1>
+
 <h2>One</h2>
 
 <p>

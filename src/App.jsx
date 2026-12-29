@@ -16,7 +16,7 @@ export default function App() {
   const [key, setKey] = useState(0);
   const [fontWeight, setFontWeight] = useState(600);
   const [fontColor, setFontColor] = useState("#ffffff");
-  const [color, setColor] = useState("#008deb4f");
+  const [color, setColor] = useState("#eb0c00");
   const [activeView, setActiveView] = useState("font");
   const [colorTarget, setColorTarget] = useState("background");
   //ets for duration 
@@ -61,9 +61,37 @@ export default function App() {
     {
       content=(
         <div className="mobile-view">
-          
-     
-
+     <div>     
+    <div
+    style={{
+      marginLeft:"20px",
+      marginTop:"20px",
+    }}
+    >
+       <GlassSurface
+    width={140}
+    height={45}
+    borderRadius={25}
+    tint="auto"
+    tintOpacity={1}
+    frost={7}
+    refraction={2}
+    depth={10}
+    zoom={1}
+    dispersion={0.2}
+    shine={1}
+    disabled={true}
+    lightAngle={0}
+    saturation={1}
+    brightness={1}
+    elasticity={1}
+    followPointer={false}
+  >
+    Swipe Loader
+    
+  </GlassSurface>
+    </div>
+    </div>
       <br />
       
 
@@ -76,7 +104,7 @@ export default function App() {
       overflow: "hidden",
       height: "180px",
       width: "89%",
-      backgroundColor: "#202020",
+      backgroundColor: "#0000007a",
       borderRadius: "19px",
       marginBottom: "20px",
       isolation: "isolate",
@@ -127,9 +155,68 @@ export default function App() {
     position: "absolute",
     bottom: "10px",
     right: "10px",
-    zIndex: 1
+    zIndex: 1,
+    display:"flex",
   }}
 >
+   <GlassSurface
+    width={50}
+    height={35}
+    borderRadius={25}
+    tint="auto"
+    tintOpacity={0.7}
+    frost={2}
+    refraction={7}
+    depth={20}
+    zoom={1}
+    dispersion={0.2}
+    shine={2}
+    lightAngle={0}
+    shadow={0.5}
+    saturation={1}
+    brightness={1}
+    elasticity={1}
+    followPointer={false}
+    onClick={() => setKey(prev => prev + 1)}
+  >
+    <span>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width={18}
+  height={20}
+  fill="none"
+>
+  <path
+    d="M22 14C22 17.7712 22 19.6569 20.8284 20.8284C19.6569 22 17.7712 22 14 22"
+    stroke="currentColor"
+    strokeWidth={1.5}
+    strokeLinecap="round"
+    opacity={0.5}
+  />
+  <path
+    d="M10 22C6.22876 22 4.34315 22 3.17157 20.8284C2 19.6569 2 17.7712 2 14"
+    stroke="currentColor"
+    strokeWidth={1.5}
+    strokeLinecap="round"
+  />
+  <path
+    d="M10 2C6.22876 2 4.34315 2 3.17157 3.17157C2 4.34315 2 6.22876 2 10"
+    stroke="currentColor"
+    strokeWidth={1.5}
+    strokeLinecap="round"
+    opacity={0.5}
+  />
+  <path
+    d="M14 2C17.7712 2 19.6569 2 20.8284 3.17157C22 4.34315 22 6.22876 22 10"
+    stroke="currentColor"
+    strokeWidth={1.5}
+    strokeLinecap="round"
+  />
+</svg>
+      
+    </span>
+  </GlassSurface>
   <GlassSurface
     width={60}
     height={45}

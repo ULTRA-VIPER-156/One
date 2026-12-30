@@ -7,7 +7,7 @@ import WakeSlider from './Components/WakeSlider';
 import MetaBalls from './Components/MetaBalls';
 import Card from "./Components/Card";
 import GlassSurface, { GlassGroup, GlassLens } from './Components/GlassSurface';
-
+import GlideSelect from './Components/GlideSelect';
 
 import "./App.css";
 
@@ -29,7 +29,15 @@ export default function App() {
   const [endDelay, setEndDelay] = useState(1000);
   //Light mode and dark mode stuff 
 
+//const for glide select 
 
+const formats = [
+  { value: 'Inter', label: 'Inter', tag: 'Default' },
+  { value: 'Sans', label: 'Sans', tag: 'Minimal' },
+  { value: 'Outfit', label: 'Outfit', tag: 'Rounded' },
+  { value: 'Nunito', label: 'Nunito', tag: 'Warm' },
+  { value: 'Urbanist', label: 'Urbanist', tag: 'styled' }
+];
 
 
 
@@ -145,6 +153,7 @@ export default function App() {
       borderRadius: "19px",
       marginBottom: "20px",
       isolation: "isolate",
+      
     }}
   >
     
@@ -340,6 +349,10 @@ export default function App() {
           disabled={false}
         />
       </div>
+      <div>
+        
+      </div>
+      
 
       <div className="settings-container">
 
@@ -351,6 +364,30 @@ export default function App() {
           <table>
             <tbody>
               <tr>
+                <td>
+          <GlideSelect
+            options={formats}
+            defaultValue="png"
+            onChange={(value, option) => console.log(value, option)}
+            ariaLabel="Export format"
+            showTags
+            accentColor="#e1e1e1"
+            surfaceColor="#27272a"
+            highlightColor="#5b5b61"
+            textColor="#ffffff"
+            size="lg"
+            radius={12}
+            menuWidth={176}
+            
+            placement="bottom"
+            align="left"
+            popDuration={180}
+            glideDuration={220}
+            rememberPosition
+            disabled={false}
+          />
+
+                </td>
               </tr>
 
               <tr>

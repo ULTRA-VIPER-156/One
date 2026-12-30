@@ -91,12 +91,13 @@ export default function Loader({
       exitAnimation?.revert();
     };
   }, [
-    duration,
-    startDelay,
-    holdDelay,
-    exitDuration,
-    easing,
-    springBounce,
+    //These will be my inputs for tha animation settings 
+    duration,//how long it will last 
+    startDelay,//the delay before count up 
+    holdDelay,//hold after 100%
+    exitDuration,//how long after animation last 
+    easing,//sspring settings 
+    springBounce,//another one
     x1,
     y1,
     x2,
@@ -114,6 +115,7 @@ export default function Loader({
         width: "100%",
         height: "100%",
         overflow: "hidden",
+        //Need this to be the upper most level of my divs and layers 
         zIndex: preview ? 3 : 9999,
       }}
     >

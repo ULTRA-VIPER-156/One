@@ -266,10 +266,7 @@ const StyledWrapper = styled.div`
     border-radius: 14px;
     padding: 14px 16px;
     color: #ffffff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      sans-serif;
-    box-shadow:
-      0 20px 40px rgba(0, 0, 0, 0.4),
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.08);
     transition: transform 0.3s ease;
@@ -371,7 +368,7 @@ const StyledWrapper = styled.div`
   }
 
   .dropdown-item:hover {
-    background: #0a84ff;
+    background: #0077ff;
     color: white;
   }
 
@@ -415,7 +412,7 @@ const StyledWrapper = styled.div`
   }
 
   .group-label {
-    font-size: 12px;
+    font-size: 15px;
     color: #8e8e93;
     width: 65px;
     margin-top: 6px;

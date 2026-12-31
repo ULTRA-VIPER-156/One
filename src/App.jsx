@@ -6,8 +6,9 @@ import { HexColorPicker } from "react-colorful";
 import WakeSlider from './Components/WakeSlider';
 import MetaBalls from './Components/MetaBalls';
 import Card from "./Components/Card";
-import GlassSurface, { GlassGroup, GlassLens } from './Components/GlassSurface';
+import GlassSurface, {  GlassGroup, GlassLens } from './Components/GlassSurface';
 import GlideSelect from './Components/GlideSelect';
+
 
 import "./App.css";
 
@@ -38,6 +39,8 @@ const formats = [
   { value: 'Nunito', label: 'Nunito', tag: 'Warm' },
   { value: 'Urbanist', label: 'Urbanist', tag: 'styled' }
 ];
+//const on off toggles for the switch 
+  const [enabled, setEnabled] = useState(false);
 
 
 
@@ -135,6 +138,41 @@ const formats = [
     Swipe Loader
     
   </GlassSurface>
+
+{/*dark mode light mode toggle here i guess  */}
+
+{/*I kind hate having to guess the exports for this glass thing especially one i got online  */}
+
+
+    <div
+    style={{
+      
+    }}
+    
+    >
+      <div className="iconD">
+        
+      </div>
+      
+      <GlassSurface
+        width={50}
+        height={31}
+        borderRadius={24}
+        style={{ display: 'flex', alignItems: 'center' }}
+      >
+        <GlassLens
+          control="switch"
+          value={enabled ? 1 : 0}
+          onChange={value => setEnabled(value === 1)}
+          width={21}
+          height={21}
+          inset={4}
+        />
+      </GlassSurface>
+
+    </div>
+
+
     </div>
     </div>
       <br />
@@ -224,7 +262,6 @@ const formats = [
     brightness={1}
     elasticity={1}
     followPointer={false}
-    onClick={() => setKey(prev => prev + 1)}
   >
     <span>
 <svg

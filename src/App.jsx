@@ -45,9 +45,9 @@ const formats = [
 //options for the the type 
 const TextOptions = [
   { value: 'normal', label: 'Normal', tag: 'Default' },
-  { value: 'italic', label: 'Italic', tag: 'Slanted' },
-  { value: 'oblique', label: 'Oblique', tag: 'Slanted' },
-  { value: 'bold', label: 'Bold', tag: 'Strong' }
+  { value: 'Italic', label: 'Italic', tag: 'Slanted' },
+  { value: 'Oblique', label: 'Oblique', tag: 'Slanted' },
+  { value: 'Bold', label: 'Bold', tag: 'Strong' }
 
 ];
 //const on off toggles for the switch 
@@ -413,7 +413,7 @@ const TextOptions = [
             {/*A tabe kinda form sounds cool but nah  */}
             <div style={{ display: "flex", justifyContent: "center", marginBottom: "20px" }}>
               <div style={{ width: "100%",height: "35px", maxWidth: "400px", textAlign: "center" }}>
-                <p style={{ color: fontColor, fontSize: `${fontSize}px`, fontWeight: fontWeight, marginBottom: "10px" }}>
+                <p style={{ color: fontColor, fontSize: `${fontSize}px`, fontWeight: fontWeight, marginBottom: "10px" , fontFamily: fontFamily, fontStyle: fontStyle }}>
                   100%
                   </p>
                   </div>
@@ -435,7 +435,7 @@ const TextOptions = [
             size="lg"
             radius={12}
             menuWidth={176}
-             placeholder="Inter"
+            placeholder="Inter"
             placement="bottom"
             align="left"
             popDuration={180}
@@ -449,7 +449,7 @@ const TextOptions = [
                   <GlideSelect
                       options={TextOptions}
                       defaultValue="png"
-                      onChange={(value) => setFontFamily(value)}
+                      onChange={(value) => setFontStyle(value)}
                       ariaLabel="Export format"
                       showTags
                       accentColor="#e1e1e1"

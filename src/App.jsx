@@ -398,6 +398,15 @@ const formats = [
              <h3 style={{ color: "white" }}>
               Font Settings
             </h3>
+            {/* Here i would like to have some kind of display or demo for the text*/}
+            {/*A tabe kinda form sounds cool but nah  */}
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: "20px" }}>
+              <div style={{ width: "100%",height: "35px", maxWidth: "400px", textAlign: "center" }}>
+                <p style={{ color: fontColor, fontSize: `${fontSize}px`, fontWeight: fontWeight, marginBottom: "10px" }}>
+                  100%
+                  </p>
+                  </div>
+            </div>
           <table>
             <tbody>
               <tr>
@@ -433,8 +442,8 @@ const formats = [
                     label="Size"
                     suffix="px"
                     value={fontSize}
-                    min={16}
-                    max={200}
+                    min={20}
+                    max={103}
                     step={1}
                     size="lg"
                     onChange={setFontSize}

@@ -11,6 +11,7 @@ import GlideSelect from './Components/GlideSelect';
 
 
 import "./App.css";
+import { set } from "animejs";
 
 export default function App() {
   const [fontSize, setFontSize] = useState(50);
@@ -28,7 +29,9 @@ export default function App() {
   const [holdDelay, setHoldDelay] = useState(1200);
   //function to handle end of animamtion delay
   const [endDelay, setEndDelay] = useState(1000);
-  //Light mode and dark mode stuff 
+  //states for fonts i guess
+  const [fontFamily, setFontFamily] = useState("Inter");
+  const [fontStyle, setFontStyle] = useState("normal");
 
 //const for glide select 
 
@@ -38,6 +41,14 @@ const formats = [
   { value: 'Outfit', label: 'Outfit', tag: 'Rounded' },
   { value: 'Nunito', label: 'Nunito', tag: 'Warm' },
   { value: 'Urbanist', label: 'Urbanist', tag: 'styled' }
+];
+//options for the the type 
+const TextOptions = [
+  { value: 'normal', label: 'Normal', tag: 'Default' },
+  { value: 'italic', label: 'Italic', tag: 'Slanted' },
+  { value: 'oblique', label: 'Oblique', tag: 'Slanted' },
+  { value: 'bold', label: 'Bold', tag: 'Strong' }
+
 ];
 //const on off toggles for the switch 
   const [enabled, setEnabled] = useState(false);
@@ -414,7 +425,7 @@ const formats = [
           <GlideSelect
             options={formats}
             defaultValue="png"
-            onChange={(value, option) => console.log(value, option)}
+            onChange={(value) => setFontFamily(value)}
             ariaLabel="Export format"
             showTags
             accentColor="#e1e1e1"
@@ -424,7 +435,7 @@ const formats = [
             size="lg"
             radius={12}
             menuWidth={176}
-            
+             placeholder="Inter"
             placement="bottom"
             align="left"
             popDuration={180}
@@ -433,6 +444,29 @@ const formats = [
             disabled={false}
           />
 
+                </td>
+                <td>
+                  <GlideSelect
+                      options={TextOptions}
+                      defaultValue="png"
+                      onChange={(value) => setFontFamily(value)}
+                      ariaLabel="Export format"
+                      showTags
+                      accentColor="#e1e1e1"
+                      surfaceColor="#27272a"
+                      highlightColor="#5b5b61"
+                      textColor="#ffffff"
+                      size="lg"
+                      radius={12}
+                      menuWidth={176}
+                      placeholder="Normal"
+                      placement="bottom"
+                      align="left"
+                      popDuration={180}
+                      glideDuration={220}
+                      rememberPosition
+                      disabled={false}
+                    />
                 </td>
               </tr>
 
